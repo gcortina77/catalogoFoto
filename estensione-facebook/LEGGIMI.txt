@@ -1,0 +1,40 @@
+CATALOGO FOTO - CONDIVIDI SU FACEBOOK (estensione per Edge e Chrome)
+====================================================================
+
+Con questa estensione il pulsante "Condividi su Facebook" del catalogo apre
+Facebook, apre "Crea post" e ci allega la foto. Si scrive il testo, se si
+vuole, e si preme "Pubblica". L'estensione non pubblica mai nulla da sola.
+
+INSTALLAZIONE (una volta sola)
+------------------------------
+1. Aprire nel browser la pagina delle estensioni:
+     Edge:   edge://extensions
+     Chrome: chrome://extensions
+2. Attivare "Modalita' sviluppatore" (in Edge e' a sinistra, in Chrome in
+   alto a destra).
+3. Premere "Carica estensione decompressa" e scegliere questa cartella:
+     C:\CatalogoFoto\estensione-facebook
+4. Ricaricare la pagina del catalogo (Ctrl+F5).
+
+Non spostare ne' cancellare la cartella: il browser carica l'estensione da
+qui. Dopo aver aggiornato i file, premere "Ricarica" sulla scheda
+dell'estensione nella pagina delle estensioni.
+
+COSA FA
+-------
+- Riceve dal catalogo la foto gia' ridotta a 2048 px e senza dati EXIF
+  (quindi senza posizione GPS).
+- Apre facebook.com in una nuova scheda, con la sessione gia' attiva nel
+  browser, fa clic su "A cosa stai pensando?" e allega la foto.
+- La foto resta solo in memoria, per al massimo 2 minuti, e solo per la
+  scheda aperta dal catalogo. Le altre visite a Facebook non sono toccate.
+
+SE NON FUNZIONA
+---------------
+Facebook non offre un modo ufficiale per allegare foto da un altro
+programma: l'estensione cerca i pulsanti come li vedrebbe una persona. Se
+Facebook cambia la pagina, puo' non trovarli piu'. In quel caso compare un
+avviso in basso: la foto e' comunque gia' negli appunti, basta fare clic su
+"A cosa stai pensando?" e premere Ctrl+V.
+Facebook deve essere in italiano, inglese, tedesco, francese, spagnolo o
+portoghese; altrimenti vale la stessa soluzione con Ctrl+V.

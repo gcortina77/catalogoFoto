@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="catalogo-foto" content="1">
+  <title>Catalogo foto</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="testata">
+    <h1><span class="logo" aria-hidden="true">📷</span> <span class="titolo">Catalogo foto</span></h1>
+    <input id="cerca" type="search" placeholder="🔍 Cerca per nome del file o della cartella…" autocomplete="off">
+    <select id="ordine" aria-label="Ordine">
+      <option value="recenti">Più recenti prima</option>
+      <option value="vecchie">Più vecchie prima</option>
+    </select>
+    <button id="apri-cartelle" type="button" class="verde">📁 Cartelle</button>
+    <button id="apri-categorie" type="button" class="viola">🏷️ Categorie</button>
+  </header>
+
+  <div id="avviso-scansione" class="avviso nascosto"></div>
+
+  <div class="corpo">
+    <aside class="laterale">
+      <ul class="elenco-filtri">
+        <li><button id="filtro-tutte" type="button" class="voce-filtro"><span class="etichetta">🖼️ Tutte le foto</span> <span id="conteggio-tutte" class="conteggio"></span></button></li>
+        <li><button id="filtro-preferite" type="button" class="voce-filtro voce-preferite"><span class="etichetta">★ Preferite</span> <span id="conteggio-preferite" class="conteggio"></span></button></li>
+      </ul>
+      <h2>📅 Anni</h2>
+      <ul id="elenco-anni" class="elenco-filtri"></ul>
+      <h2>🏷️ Categorie</h2>
+      <ul id="elenco-categorie" class="elenco-filtri"></ul>
+      <h2>📷 Fotocamere</h2>
+      <ul id="elenco-fotocamere" class="elenco-filtri"></ul>
+      <h2>📁 Cartelle</h2>
+      <ul id="elenco-cartelle" class="elenco-filtri"></ul>
+    </aside>
+
+    <main class="principale">
+      <div class="barra-risultati">
+        <span id="descrizione-filtro"></span>
+        <span class="suggerimento">Clic per aprire · Ctrl+clic o casella per selezionare · ☆ per i preferiti</span>
+      </div>
+
+      <div id="barra-selezione" class="barra-selezione nascosto" role="toolbar" aria-label="Operazioni sulle foto selezionate">
+        <div class="selezione-stato">
+          <button id="annulla-selezione" type="button" class="icona-chiudi" title="Annulla selezione (Esc)" aria-label="Annulla selezione">✕</button>
+          <div>
+            <strong id="conteggio-selezione"></strong>
+            <button id="seleziona-tutte" type="button" class="collegamento">Seleziona tutte</button>
+          </div>
+        </div>
+        <div class="selezione-azioni">
+          <button id="preferita-selezione" type="button" class="azione"><span class="simbolo">★</span><span id="testo-preferita-selezione">Preferiti</span></button>
+          <button id="apri-categoria-selezione" type="button" class="azione apre-menu"><span class="simbolo">🏷️</span>Categoria ▾</button>
+          <button id="apri-anno-selezione" type="button" class="azione apre-menu"><span class="simbolo">📅</span>Anno ▾</button>
+          <button id="apri-selezione" type="button" class="azione apre-menu"><span class="simbolo">↗</span>Apri con…</button>
+          <span class="separatore-azioni" aria-hidden="true"></span>
+          <button id="facebook-selezione" type="button" class="azione facebook"><span class="simbolo logo-facebook">f</span>Condividi su Facebook</button>
+          <button id="elimina-selezione" type="button" class="azione elimina"><span class="simbolo">🗑</span>Elimina</button>
+        </div>
+      </div>
+
+      <div id="vuoto" class="vuoto nascosto"></div>
+      <div id="griglia" class="griglia"></div>
+      <div id="sentinella" class="sentinella"></div>
+    </main>
+  </div>
+
+  <div id="visore" class="visore nascosto" role="dialog" aria-modal="true" aria-label="Foto">
+    <button id="visore-chiudi" class="visore-chiudi" type="button" title="Chiudi (Esc)">×</button>
+    <button id="visore-precedente" class="visore-freccia sinistra" type="button" title="Precedente (←)">‹</button>
+    <div class="visore-scena"><img id="visore-immagine" alt=""></div>
+    <button id="visore-successiva" class="visore-freccia destra" type="button" title="Successiva (→)">›</button>
+    <div class="visore-info">
+      <strong id="visore-nome"></strong>
+      <span id="visore-data"></span>
+      <span id="visore-dettagli"></span>
+      <button id="visore-preferita" type="button" class="oro" title="Preferita (P)"></button>
+      <label>Categoria
+        <select id="visore-categoria"></select>
+      </label>
+      <button id="visore-apri-con" type="button" class="blu apre-menu">Apri con…</button>
+      <button id="visore-facebook" type="button" class="facebook"><span class="logo-facebook">f</span> Condividi su Facebook</button>
+      <button id="visore-elimina" type="button" class="pericolo" title="Elimina (Canc)">🗑 Elimina</button>
+      <a id="visore-originale" target="_blank" rel="noopener">Apri nel browser</a>
+      <span id="visore-posizione" class="posizione"></span>
+    </div>
+  </div>
+
+  <div id="menu-programmi" class="menu nascosto" role="menu"></div>
+  <div id="pannello-categoria" class="menu nascosto" role="menu" aria-label="Assegna categoria"></div>
+  <div id="pannello-anno" class="menu pannello-anno nascosto" role="dialog" aria-label="Imposta anno">
+    <label for="anno-selezione">Anno delle foto selezionate</label>
+    <div class="riga-anno">
+      <input id="anno-selezione" type="number" min="1826" max="2200" placeholder="es. 1987">
+      <button id="applica-anno" type="button" class="primario">Imposta</button>
+    </div>
+    <button id="anno-automatico" type="button" class="voce-menu">↺ Riporta all'anno della data di scatto</button>
+  </div>
+  <div id="notifica" class="notifica nascosto" role="status"></div>
+
+  <dialog id="finestra-cartelle" class="finestra">
+    <h2>Cartelle delle foto</h2>
+    <p class="nota">Il catalogo legge le foto dove si trovano: non le copia, non le sposta e non le modifica.
+      Le sottocartelle sono comprese. Vanno bene anche le unità di rete (Z:\) e i percorsi di rete
+      scritti a mano (\\nas\foto): per sfogliarne uno, scriverlo e premere «Sfoglia…».</p>
+    <ul id="elenco-gestione-cartelle" class="elenco-gestione"></ul>
+
+    <h3>Aggiungi una cartella</h3>
+    <div class="riga-modulo">
+      <input id="percorso-cartella" type="text" placeholder="Per esempio D:\Foto, Z:\Foto oppure \\server\condivisione" autocomplete="off">
+      <button id="sfoglia-cartella" type="button">Sfoglia…</button>
+      <button id="aggiungi-cartella" type="button" class="primario">Aggiungi</button>
+    </div>
+    <div id="navigatore" class="navigatore nascosto">
+      <div class="navigatore-testa">
+        <button id="navigatore-su" type="button">↑ Su</button>
+        <span id="navigatore-percorso"></span>
+      </div>
+      <div id="navigatore-scorciatoie" class="scorciatoie"></div>
+      <ul id="navigatore-elenco"></ul>
+      <button id="navigatore-scegli" type="button" class="primario">Scegli questa cartella</button>
+    </div>
+    <p id="errore-cartelle" class="errore nascosto"></p>
+
+    <div class="piede-finestra">
+      <button id="riscansiona-tutte" type="button" class="verde">⟳ Aggiorna tutte</button>
+      <button type="button" class="chiudi-finestra">Chiudi</button>
+    </div>
+  </dialog>
+
+  <dialog id="finestra-categorie" class="finestra">
+    <h2>Categorie</h2>
+    <p class="nota">Ogni foto ha al massimo una categoria. Eliminando una categoria le sue foto restano nel catalogo, senza categoria.</p>
+    <ul id="elenco-gestione-categorie" class="elenco-gestione"></ul>
+    <div class="riga-modulo">
+      <input id="nome-categoria" type="text" maxlength="60" placeholder="Nuova categoria" autocomplete="off">
+      <button id="aggiungi-categoria" type="button" class="primario">Aggiungi</button>
+    </div>
+    <p id="errore-categorie" class="errore nascosto"></p>
+    <div class="piede-finestra">
+      <button type="button" class="chiudi-finestra">Chiudi</button>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

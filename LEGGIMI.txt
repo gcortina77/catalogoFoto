@@ -1,0 +1,90 @@
+CATALOGO FOTO - versione portatile
+==================================
+
+Non serve installare nulla: Node.js e' gia' incluso nella cartella runtime\
+e il database SQLite e' un semplice file. Nessun server web, nessun server
+di database da installare.
+
+AVVIO
+-----
+Doppio clic su  Avvia.bat
+Il browser si apre da solo su  http://127.0.0.1:3020
+Al primo avvio si apre la finestra "Cartelle": scegliere la cartella dove
+si tengono le foto (le sottocartelle sono comprese).
+
+Per fermare il programma: chiudere la finestra nera.
+
+Se la porta 3020 e' gia' occupata da un altro programma, avviare da
+prompt dei comandi con una porta diversa:
+
+    Avvia.bat 4000
+
+LE FOTO
+-------
+Il programma legge le foto dove si trovano: non le copia, non le sposta,
+non le modifica e non le invia da nessuna parte.
+Formati mostrati: JPG, PNG, GIF, WEBP, BMP, AVIF e i RAW delle fotocamere
+(NEF, NRW, RAF, DNG, CR2, ARW, PEF, SRW). Di un RAW si mostra l'anteprima JPEG
+che la fotocamera vi ha incorporato; per lavorarlo a piena qualita' si usa
+"Apri con...". I file HEIC degli iPhone non sono visualizzabili da un browser
+e vengono ignorati, come le anteprime interne di Lightroom (.lrprev).
+
+FOTO IDENTICHE: se lo stesso file (identico byte per byte) sta in piu'
+cartelle, per esempio in un backup, il catalogo ne mostra una sola copia.
+Le altre restano sul disco e non vengono toccate. Si vede comunque quella a
+cui si e' gia' data una categoria o la stellina. Se si elimina la copia
+mostrata, al suo posto compare un'altra delle copie rimaste.
+La prima scansione dopo l'aggiornamento confronta i file della stessa
+dimensione e puo' richiedere parecchi minuti; le successive sono veloci.
+L'anno viene dalla data di scatto scritta dalla fotocamera (EXIF); se
+manca, dalla data del file, e si puo' correggere a mano.
+
+"Elimina" sposta le foto nel Cestino di Windows, da cui si recuperano.
+Le unita' di rete e le chiavette non hanno Cestino: in quel caso il
+programma chiede una seconda conferma, perche' l'eliminazione e' definitiva.
+"Apri con..." apre la foto in Paint, Photoshop o un altro programma, come
+il menu "Apri con" di Esplora file.
+"Condividi su Facebook" copia la foto e apre Facebook: nel nuovo post
+basta premere Ctrl+V. Con l'estensione della cartella estensione-facebook\
+(vedi il suo LEGGIMI.txt) la foto viene allegata al post da sola.
+La foto parte solo quando si preme "Pubblica".
+
+Le foto possono stare anche su un'unita' di rete o su un NAS: si sceglie
+l'unita' (per esempio Z:\) con "Sfoglia...", oppure si scrive il percorso di
+rete (per esempio \\nas\foto). Le cartelle di sistema dei NAS (cestino,
+snapshot, miniature: @Recycle, @eaDir, #snapshot...) sono ignorate.
+Non avviare il programma "come amministratore": Windows nasconderebbe le
+unita' di rete.
+
+Dopo aver aggiunto, spostato o cancellato foto sul disco, usare
+"Cartelle" > "Aggiorna" perche' il catalogo se ne accorga.
+
+CONTENUTO
+---------
+Avvia.bat     avvia il programma
+app\          il programma vero e proprio
+runtime\      Node.js incorporato (node.exe)
+estensione-facebook\  estensione per Edge/Chrome che allega le foto ai post
+dati\         il database catalogo.db e la cartella miniature\, creati al
+              primo avvio
+
+I DATI
+------
+Categorie e anni corretti a mano stanno nel solo file  dati\catalogo.db
+Per fare una copia di sicurezza basta copiare quel file (a programma chiuso).
+La cartella dati\miniature\ e' solo una cache: si puo' cancellare, le
+miniature si rifanno da sole sfogliando.
+Per aggiornare il programma si sostituisce la cartella app\ lasciando dati\
+dove si trova.
+
+SPOSTARE O COPIARE
+------------------
+La cartella e' autonoma: si puo' copiare su una chiavetta USB o su un altro
+computer Windows e funziona subito, senza installazione e senza diritti di
+amministratore. Le cartelle delle foto pero' sono ricordate con il loro
+percorso (per esempio D:\Foto): su un altro computer vanno riaggiunte.
+
+RETE
+----
+Il programma ascolta solo sul computer su cui gira; non e' raggiungibile
+dagli altri computer della rete.

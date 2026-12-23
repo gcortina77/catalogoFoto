@@ -1,0 +1,11 @@
+# Dati personali: database del catalogo e miniature delle foto
+dati/
+app/catalogo.db
+app/catalogo.db-*
+app/miniature/
+
+# Node.js incorporato (89 MB): si scarica da nodejs.org e si mette in runtime\
+runtime/node.exe
+
+# Copia di sicurezza locale fatta prima della modifica RAW/doppioni
+backup-prima-modifica/

@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Catalogo foto - Condividi su Facebook",
+  "version": "1.0.1",
+  "description": "Allega al nuovo post di Facebook la foto scelta nel Catalogo foto. Non pubblica nulla: il post lo invia sempre l'utente.",
+  "background": {
+    "service_worker": "sfondo.js"
+  },
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["http://127.0.0.1/*", "http://localhost/*"],
+      "js": ["catalogo.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://www.facebook.com/*", "https://web.facebook.com/*"],
+      "js": ["facebook.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
